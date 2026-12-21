@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: van-tai-yen-bai-webhook
+    runtime: python
+    buildCommand: ""
+    startCommand: python fb_to_telegram/server.py
+    envVars:
+      - key: FB_VERIFY_TOKEN
+        value: vantaiyenbai_verify_2026
+      - key: TELEGRAM_BOT_TOKEN
+        value: 9086578017:AAHNrnCGEMH8EnJBpeFBl4UOIW7n-0G6R7k
+      - key: TELEGRAM_CHAT_ID
+        value: "@vantaiyenbai"
