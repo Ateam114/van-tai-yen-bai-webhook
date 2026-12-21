@@ -39,6 +39,13 @@ class WebhookHandler(BaseHTTPRequestHandler):
                     sender_id = event.get("sender", {}).get("id", "unknown")
                     text = msg.get("text", "[Tin nhan dinh kem]")
                     send_telegram_message(f"📩 TIN NHAN MOI TU FACEBOOK PAGE\n👤 Khach (ID): {sender_id}\n💬 Noi dung: {text}")
+                for change in entry.get("changes", []):
+                    if change.get("field") == "feed":
+                        val = change.get("value", {})
+                        if val.get("item") == "comment" and val.get("verb") == "add":
+                            sender_name = (val.get("from") or {}).get("name") or val.get("sender_name") or "unknown"
+                            msg_text = val.get("message") or "[Bình luận đính kèm]"
+                            send_telegram_message(f"💬 BÌNH LUẬN MỚI TRÊN FACEBOOK PAGE\n👤 Người bình luận: {sender_name}\n📝 Nội dung: {msg_text}")
         self.send_response(200); self.end_headers(); self.wfile.write(b"EVENT_RECEIVED")
 
 if __name__ == "__main__":
