@@ -16,6 +16,13 @@ def send_telegram_message(text: str) -> None:
 class WebhookHandler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:
         parsed = urllib.parse.urlparse(self.path)
+        if parsed.path == "/privacy":
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.end_headers()
+            html = "<!doctype html><html><head><meta charset=\"utf-8\"><title>Privacy Policy - Dich Vu Van Tai TP Yen Bai (0836409288)</title></head><body><h1>Privacy Policy</h1><p>Dich Vu Van Tai TP Yen Bai (0836409288) only processes Facebook Page messages and comments to assist customers. We do not sell or share personal data with third parties. Contact: 0836409288.</p></body></html>"
+            self.wfile.write(html.encode("utf-8"))
+            return
         if parsed.path != "/webhook":
             self.send_response(404); self.end_headers(); return
         params = urllib.parse.parse_qs(parsed.query)
