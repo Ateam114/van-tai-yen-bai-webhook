@@ -1,0 +1,20 @@
+name: Daily Facebook Page Post
+
+on:
+  schedule:
+    - cron: "0 1 * * *" # 08:00 AM Vietnam time (UTC+7)
+  workflow_dispatch:
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Publish daily post to Facebook Page
+        env:
+          FB_PAGE_ID: "1474355309098427"
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: python fb_to_telegram/daily_post.py
